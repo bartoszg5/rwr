@@ -1,12 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://bgqghsqldm7ar"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_dvuih"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_gjfap"]
-size = Vector3(0.1, 0.1, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_gvmcp"]
-size = Vector3(0.1, 0.1, 0.1)
+[ext_resource type="PackedScene" uid="uid://uisehim5n0sh" path="res://assets/models/hand_left.gltf" id="2_vpkpj"]
+[ext_resource type="PackedScene" uid="uid://dkkmo6rmyowqj" path="res://assets/models/hand_right.gltf" id="3_vi6kj"]
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_dvuih")
@@ -18,14 +14,16 @@ script = ExtResource("1_dvuih")
 [node name="LeftController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"left_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController"]
-mesh = SubResource("BoxMesh_gjfap")
+[node name="HandLeftRoot" type="Node3D" parent="XROrigin3D/LeftController"]
+
+[node name="hand_left" parent="XROrigin3D/LeftController/HandLeftRoot" instance=ExtResource("2_vpkpj")]
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController"]
-mesh = SubResource("BoxMesh_gvmcp")
+[node name="HandRightRoot" type="Node3D" parent="XROrigin3D/RightController"]
+
+[node name="hand_right" parent="XROrigin3D/RightController/HandRightRoot" instance=ExtResource("3_vi6kj")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
