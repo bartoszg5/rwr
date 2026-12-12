@@ -26,10 +26,20 @@ var _snap_ready := true
 @export var body_top: float = 1.8
 var _body_shape := CapsuleShape3D.new()
 
+# ZMIANA (winietowanie):
+# Maska przed kamerą (MeshInstance3D z shaderem vignette.gdshader).
+@onready var vignette: MeshInstance3D = $XRCamera3D/Vignette
+# Jak szybko winietowanie narasta i zanika (jednostek intensywności na sekundę).
+@export var vignette_speed: float = 4.0
+var _vignette_amount := 0.0
+var _vignette_material: ShaderMaterial
+
 func _ready() -> void:
   # ZMIANA (kolizje): przygotowanie kształtu kapsuły.
   _body_shape.radius = player_radius
   _body_shape.height = body_top - step_height
+  # ZMIANA (winietowanie): materiał shadera, do którego przekazujemy intensywność.
+  _vignette_material = vignette.get_surface_override_material(0) as ShaderMaterial
 
 func _physics_process(delta: float) -> void:
   # ZMIANA (snap turn): najpierw ewentualny obrót, potem ruch.
@@ -51,6 +61,11 @@ func _physics_process(delta: float) -> void:
   if v.length() < deadzone:
     v = Vector2.ZERO
 
+  # ZMIANA (winietowanie):
+  # Intensywność zależy od siły wychylenia drążka: 0 na granicy martwej strefy,
+  # 1 przy pełnym wychyleniu. Zmienia się płynnie (move_toward), bez skoków.
+  _update_vignette(v, delta)
+
   # ZMIANA (kierunek drążka):
   # Było: dir += fwd * (-v.y) + right * (v.x)
   # Godot podaje drążek pchnięty do przodu jako y > 0, więc minus odwracał ruch.
@@ -68,6 +83,16 @@ func _physics_process(delta: float) -> void:
     if not _snap_to_ground():
       # ZMIANA (podłoże): pod nami nic nie ma (krawędź świata) -> cofamy krok.
       global_position = previous
+
+# ZMIANA (winietowanie):
+# Przelicza wychylenie drążka na intensywność winietowania i przekazuje ją do shadera.
+func _update_vignette(v: Vector2, delta: float) -> void:
+  var target := 0.0
+  if v != Vector2.ZERO:
+    target = clampf((v.length() - deadzone) / (1.0 - deadzone), 0.0, 1.0)
+  _vignette_amount = move_toward(_vignette_amount, target, vignette_speed * delta)
+  if _vignette_material:
+    _vignette_material.set_shader_parameter("intensity", _vignette_amount)
 
 # ZMIANA (kolizje):
 # Pozycja "stóp" gracza: pod głową (kamerą), na wysokości XROrigin3D.
