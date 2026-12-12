@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bgqghsqldm7ar"]
+[gd_scene load_steps=19 format=3 uid="uid://bgqghsqldm7ar"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_dvuih"]
 [ext_resource type="PackedScene" uid="uid://uisehim5n0sh" path="res://assets/models/hand_left.gltf" id="2_vpkpj"]
@@ -23,6 +23,10 @@ tonemap_mode = 2
 top_radius = 0.2
 bottom_radius = 0.2
 height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yo75"]
+shading_mode = 0
+albedo_color = Color(0.00784314, 0.0470588, 1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_76cbk"]
 size = Vector2(20, 20)
@@ -85,6 +89,7 @@ target_position = Vector3(0, 0, -10)
 [node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/RightController"]
 visible = false
 mesh = SubResource("CylinderMesh_hycfj")
+surface_material_override/0 = SubResource("StandardMaterial3D_1yo75")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

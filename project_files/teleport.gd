@@ -13,18 +13,18 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
   if ray.is_colliding():
-	marker.global_transform.origin = ray.get_collision_point()
-	marker.visible = true
+    marker.global_transform.origin = ray.get_collision_point()
+    marker.visible = true
   else:
-	marker.visible = false
+    marker.visible = false
 
 func _on_teleport_button_pressed(button_name: String) -> void:
   if button_name == "trigger_click":
-	teleport_now()
+    teleport_now()
 
 func teleport_now() -> void:
   if not ray.is_colliding():
-	return
+    return
   var target: Vector3 = ray.get_collision_point()
 
   var origin_tf := xr_origin.global_transform
