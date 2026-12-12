@@ -1,11 +1,58 @@
-[gd_scene load_steps=4 format=3 uid="uid://bgqghsqldm7ar"]
+[gd_scene load_steps=16 format=3 uid="uid://bgqghsqldm7ar"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_dvuih"]
 [ext_resource type="PackedScene" uid="uid://uisehim5n0sh" path="res://assets/models/hand_left.gltf" id="2_vpkpj"]
 [ext_resource type="PackedScene" uid="uid://dkkmo6rmyowqj" path="res://assets/models/hand_right.gltf" id="3_vi6kj"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g2ky6"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_y8d63"]
+sky_material = SubResource("ProceduralSkyMaterial_g2ky6")
+
+[sub_resource type="Environment" id="Environment_ith6o"]
+background_mode = 2
+sky = SubResource("Sky_y8d63")
+ambient_light_source = 3
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_76cbk"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_maqh6"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ub5h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaw0i"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1lhnv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tv8em"]
+albedo_color = Color(0.361478, 0.792529, 0.302705, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jgwwm"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mrpi4"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 8.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_adibn"]
+height = 8.0
+radius = 0.3
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_dvuih")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ith6o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.433659, -0.637158, 0.637158, 0, 0.707107, 0.707107, -0.901077, 0.306643, -0.306643, 0, 0, 0)
+shadow_enabled = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
 
@@ -31,3 +78,43 @@ tracker = &"right_hand"
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Enter VR"
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level"]
+mesh = SubResource("PlaneMesh_76cbk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level"]
+constant_linear_velocity = Vector3(0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000333309, 0.0728872, 0.0132734)
+shape = SubResource("BoxShape3D_maqh6")
+
+[node name="Box1" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Box1"]
+mesh = SubResource("BoxMesh_4ub5h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Box1"]
+shape = SubResource("BoxShape3D_qaw0i")
+
+[node name="Cylinder1" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Cylinder1"]
+mesh = SubResource("CylinderMesh_1lhnv")
+surface_material_override/0 = SubResource("StandardMaterial3D_tv8em")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Cylinder1"]
+shape = SubResource("CylinderShape3D_jgwwm")
+
+[node name="Column1" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Column1"]
+mesh = SubResource("CylinderMesh_mrpi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Column1"]
+shape = SubResource("CylinderShape3D_adibn")
